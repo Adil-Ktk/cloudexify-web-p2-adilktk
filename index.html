@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shōnen Drop — Limited Drop Store</title>
+<meta name="description" content="Shōnen Drop — a limited anime & gaming merch drop store. Original designs, limited stock, live countdown.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Shōnen<span class="accent">Drop</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="#shop">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About the Drop</a></li>
+        <li class="nav-item">
+          <button class="btn btn-outline-cart position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartPanel">
+            🛒 Cart <span class="badge cart-badge" id="cartCount">0</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO + COUNTDOWN ============ -->
+<header class="hero-drop">
+  <div class="container text-center">
+    <div class="drop-eyebrow">Limited Release · Wave 01</div>
+    <h1 class="drop-title">Shōnen <span class="accent">Drop</span></h1>
+    <p class="drop-sub">Original anime &amp; gaming merch. Once it's gone, it's gone.</p>
+    <div id="countdownWrap">
+      <div class="countdown-label" id="countdownLabel">Drop ends in</div>
+      <div class="countdown" id="countdown">--:--:--</div>
+    </div>
+    <a href="#shop" class="btn btn-drop mt-4">Shop the Drop</a>
+  </div>
+</header>
+
+<main class="container" id="shop">
+
+  <!-- ============ SEARCH + FILTERS ============ -->
+  <section class="filters-bar">
+    <div class="row g-2 align-items-center">
+      <div class="col-12 col-md-5">
+        <input type="text" id="search" class="form-control" placeholder="Search products...">
+      </div>
+      <div class="col-6 col-md-4">
+        <label for="categoryFilter" class="form-label visually-hidden">Category filter</label>
+        <select id="categoryFilter" class="form-select">
+          <option value="all">All categories</option>
+          <option value="collectibles">Collectibles</option>
+          <option value="apparel">Apparel</option>
+          <option value="gaming-gear">Gaming Gear</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-3">
+        <label for="priceFilter" class="form-label price-label">Max price: Rs <span id="priceValue">15000</span></label>
+        <input type="range" id="priceFilter" class="form-range" min="1000" max="15000" step="500" value="15000">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCT GRID (rendered by JS) ============ -->
+  <section>
+    <div class="row" id="productGrid"></div>
+    <p class="no-results text-center" id="noResults" hidden>No products match your search or filters.</p>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="about-drop">
+    <div class="row align-items-center g-4">
+      <div class="col-md-6">
+        <h2>About the Drop</h2>
+        <p>Shōnen Drop is an original, independent merch line blending anime-inspired collectibles with gaming gear — built for this CloudExify internship project as a fictional limited-drop storefront. All product names, artwork direction, and branding are original concepts, not affiliated with or representing any existing franchise.</p>
+      </div>
+      <div class="col-md-6">
+        <ul class="about-list">
+          <li>Every item ships numbered and limited to the stock shown</li>
+          <li>Cart persists across refreshes — come back anytime before checkout</li>
+          <li>No payment gateway yet (that's Month 2) — checkout simulates an order</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="text-center">
+  <div class="container">
+    <p>© 2026 Shōnen Drop — a fictional drop store built for CloudExify Web Dev Internship, Month 1 Project 2.</p>
+  </div>
+</footer>
+
+<!-- ============ PRODUCT DETAIL MODAL ============ -->
+<div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle">Product name</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImage" src="assets/placeholder.svg" alt="" class="modal-product-img mb-3">
+        <p id="modalDesc" class="modal-desc"></p>
+        <p class="modal-price" id="modalPrice"></p>
+        <p class="modal-stock" id="modalStock"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-drop w-100" id="modalAddBtn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CART OFFCANVAS ============ -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartPanel" aria-labelledby="cartPanelLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="cartPanelLabel">Your Cart</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column">
+    <ul id="cartItems" class="cart-items flex-grow-1"></ul>
+    <p class="cart-empty-msg" id="cartEmptyMsg">Your cart is empty.</p>
+    <div class="cart-total-row">
+      <span>Total</span>
+      <span id="cartTotal">Rs 0</span>
+    </div>
+    <button class="btn btn-drop w-100 mt-3" data-bs-toggle="modal" data-bs-target="#checkoutModal" data-bs-dismiss="offcanvas" id="checkoutOpenBtn">Checkout</button>
+  </div>
+</div>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Checkout</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="checkoutForm" class="needs-validation" novalidate>
+          <div class="mb-3">
+            <label class="form-label" for="co-name">Full name</label>
+            <input type="text" class="form-control" id="co-name" required>
+            <div class="invalid-feedback">Please enter your full name.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="co-email">Email</label>
+            <input type="email" class="form-control" id="co-email" required>
+            <div class="invalid-feedback">Please enter a valid email.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="co-address">Shipping address</label>
+            <textarea class="form-control" id="co-address" rows="3" required></textarea>
+            <div class="invalid-feedback">Please enter a shipping address.</div>
+          </div>
+          <button type="submit" class="btn btn-drop w-100">Place Order</button>
+          <div class="alert alert-success mt-3 d-none" id="orderSuccess" role="alert">
+            ✅ Order placed! This is a simulated checkout — no payment was processed.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

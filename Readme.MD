@@ -6,7 +6,7 @@
 - **Name:** Muhammad Ilyas Adil
 - **Registration Number:** CX-INT-2026-GEN-0211
 - **Drop Concept chosen:** Anime / Gaming Merch (original, fictional brand — no real franchises or IP used)
-- **Live Vercel link:** [add after deploying — must end in .vercel.app or a custom domain]
+- **Live Vercel link:** [https://cloudexify-web-p2-adilktk.vercel.app/](https://cloudexify-web-p2-adilktk.vercel.app/)
 
 ## About
 

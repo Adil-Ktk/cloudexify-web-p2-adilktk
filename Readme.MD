@@ -10,7 +10,7 @@
 
 ## About
 
-NEON RONIN is a fictional, original limited-drop merch store combining anime-inspired collectibles with gaming gear — built as a Limited Drop Storefront per the Project 2 guide, not a generic static shop page. The catalog spans three categories: **Collectibles**, **Apparel**, and **Gaming Gear**.
+SHŌNEN DROP is a fictional, original limited-drop merch store combining anime-inspired collectibles with gaming gear — built as a Limited Drop Storefront per the Project 2 guide, not a generic static shop page. The catalog spans three categories: **Collectibles**, **Apparel**, and **Gaming Gear**.
 
 ## Mandatory Drop Mechanics implemented (all 4)
 

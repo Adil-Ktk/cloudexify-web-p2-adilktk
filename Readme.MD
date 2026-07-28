@@ -1,5 +1,5 @@
 
-# NEON RONIN — Limited Drop Store
+# Shōnen Drop — Limited Drop Store
 
 ## CloudExify Web Development Internship — Month 1, Project 2 (FINAL)
 
